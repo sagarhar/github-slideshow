@@ -566,8 +566,8 @@ def tds_table_answer(text: str) -> AgentResult | None:
     rows: list[dict] = []
     if m:
         sec = m.group(1)
-        rows = [r for r in rates if re.sub(r"[^a-z0-9]", "", str(r.get("section", "")).lower()).startswith(sec)
-                and not re.sub(r"[^a-z0-9]", "", str(r.get("section", "")).lower())[len(sec):len(sec) + 1].isdigit()]
+        norm = [(r, str(r.get("section", "")).lower().replace("-", "").replace(" ", "")) for r in rates]
+        rows = [r for r, n in norm if n == sec or n.startswith(sec + "(")]
     if not rows and hasattr(tds, "detect_nature"):
         row, _kw = tds.detect_nature(text, rates)
         rows = [row] if row else []
