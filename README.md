@@ -1,3 +1,12 @@
+# AI CA Office
+
+WhatsApp + Tally Prime ke liye AI staff (Office Manager + 10 specialist agents + Checker), installable app (PC + phone).
+**Setup aur use ki poori guide: [ai_ca_office/README.md](ai_ca_office/README.md)**
+
+Quick start (Windows): Python 3.11+ install ("Add to PATH") → `ai_ca_office\install.bat` → `ai_ca_office\start.bat` → <http://localhost:8000>
+
+---
+
 # Your GitHub Learning Lab Repository for Introducing GitHub
 
 Welcome to **your** repository for your GitHub Learning Lab course. This repository will be used during the different activities that I will be guiding you through. See a word you don't understand? We've included an emoji 📖 next to some key terms. Click on it to see its definition.

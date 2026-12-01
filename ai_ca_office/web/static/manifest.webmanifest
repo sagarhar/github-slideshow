@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "AI CA Office",
+  "short_name": "CA Office",
+  "description": "WhatsApp bills se Tally entries — AI draft, CA approve.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#f6f7fb",
+  "theme_color": "#4f46e5",
+  "lang": "hi-IN",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Pending entries", "short_name": "Entries", "url": "/#/entries", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Bill bhejein", "short_name": "Upload", "url": "/#/upload", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Chat", "short_name": "Chat", "url": "/#/chat", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

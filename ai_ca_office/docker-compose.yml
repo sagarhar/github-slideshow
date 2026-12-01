@@ -1,0 +1,34 @@
+# AI CA Office - optional Docker setup (VPS / mini PC).
+#   docker compose up -d --build        -> http://<server-ip>:8000
+#   demo (Tally ke bina): command line neeche wali uncomment karein
+#
+# Tally Prime container ke andar nahi chalta. Tally wale Windows PC ka port 9000
+# is container se reachable hona chahiye:
+#   - Docker Desktop (same Windows PC):  config.yaml -> tally.url: http://host.docker.internal:9000
+#   - Alag machine / VPS: Tally PC ka LAN IP (http://192.168.x.x:9000) ya VPN/tunnel.
+#     Tally ka port 9000 kabhi bhi seedha internet par open na karein.
+services:
+  ai_ca_office:
+    build: .
+    container_name: ai_ca_office
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      TZ: Asia/Kolkata
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # Linux par bhi host.docker.internal chale
+    volumes:
+      - ./config.yaml:/app/config.yaml        # pehle: cp config.example.yaml config.yaml
+      - ./data:/app/data                      # office.db + clients ke documents
+      - ./logs:/app/logs
+      - ./skills:/app/skills                  # har saal TDS rates update ke liye
+    # command: ["python", "main.py", "--demo", "--port", "8000"]
+
+  # Optional: HTTPS URL (phone app + WhatsApp webhook) ke liye Cloudflare quick tunnel.
+  # URL dekhne ke liye: docker compose logs tunnel | grep trycloudflare
+  # tunnel:
+  #   image: cloudflare/cloudflared:latest
+  #   restart: unless-stopped
+  #   command: tunnel --no-autoupdate --url http://ai_ca_office:8000
+  #   depends_on: [ai_ca_office]
