@@ -77,7 +77,8 @@ async def morning() -> None:
     await _notify(morning_text())
     try:
         for a in _mod("agents.compliance_calendar").alerts_due() or []:
-            txt = a.get("text") or f"⚠️ {a.get('return_type')} {a.get('period', '')} due {a.get('due_date')} — {a.get('client_name', '')}"
+            txt = a.get("text") or (f"⚠️ {a.get('client_name') or ''}: {a.get('return_type')} {a.get('period') or ''} "
+                                          f"due {a.get('due_date')} ({a.get('when') or ''})")
             await _notify(txt)
     except Exception as e:  # noqa: BLE001
         log.debug("alerts_due: %s", e)

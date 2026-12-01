@@ -4,6 +4,7 @@
 app:
   host: 0.0.0.0          # LAN par phone se khulne ke liye
   port: 8000
+  firm_name: "CA Office"   # party messages mein naam
   app_pin: "1234"        # PWA login PIN (zaroor badlein)
   secret_key: "change-me-long-random-string"
   data_dir: data

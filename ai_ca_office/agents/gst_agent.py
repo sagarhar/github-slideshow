@@ -141,7 +141,7 @@ BLOCKED_17_5: list[tuple[str, list[str], str, list[str]]] = [
      ["motor car", "motor vehicle", "car", "cars", "suv", "sedan", "jeep", "scooter", "motorcycle", "motor cycle",
       "car repair", "car service", "car insurance", "vehicle insurance", "two wheeler"],
      "17(5)(a)/(ab)",
-     ["for resale", "resale", "dealer", "stock in trade", "driving school", "driving training", "transportation of goods",
+     ["for resale", "resale", "stock in trade", "driving school", "driving training", "transportation of goods",
       "goods carriage", "goods vehicle", "truck", "bus", "passenger transport", "taxi service", "cab service for passengers",
       "car rental business"]),
     ("Food & beverages / outdoor catering",

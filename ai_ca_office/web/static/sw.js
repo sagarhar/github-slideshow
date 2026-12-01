@@ -4,7 +4,7 @@ const SHELL_CACHE = `${VERSION}-shell`;
 const API_CACHE = `${VERSION}-api`;
 const SHELL = [
   '/', '/index.html', '/offline.html', '/styles.css', '/manifest.webmanifest',
-  '/app.js', '/api.js', '/ui.js',
+  '/app.js', '/api.js', '/ui.js', '/pwa.js',
   '/views/dashboard.js', '/views/entries.js', '/views/chat.js', '/views/upload.js',
   '/views/clients.js', '/views/compliance.js', '/views/reports.js', '/views/log.js', '/views/settings.js',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png',

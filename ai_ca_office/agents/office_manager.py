@@ -383,7 +383,7 @@ def _pending(ctx: Context) -> AgentResult:
         txt += f"\n📎 Awaited docs: {len(docs)}"
     if any(d["status"] == "awaiting_approval" for d in rows):
         txt += "\nApprove: approve <id>"
-    return _res(txt, data={"drafts": rows, "pending_docs": docs},
+    return _res(txt, data={"drafts": rows, "pending_docs": docs, "resend_buttons": True},
                 draft_ids=[d["id"] for d in rows if d["status"] == "awaiting_approval"])
 
 
@@ -555,6 +555,40 @@ async def classify(text: str) -> dict:
     return keyword_intent(text)
 
 
+def tds_table_answer(text: str) -> AgentResult | None:
+    """Rule answer from skills/tds_rates table (section number or nature keyword)."""
+    try:
+        tds = _mod("agents.tds_agent")
+        rates = tds.load_rates()
+    except Exception:  # noqa: BLE001
+        return None
+    m = re.search(r"\b(19[2-6][a-z]{0,2}|206a[a-z]?)\b", text.lower())
+    rows: list[dict] = []
+    if m:
+        sec = m.group(1)
+        rows = [r for r in rates if re.sub(r"[^a-z0-9]", "", str(r.get("section", "")).lower()).startswith(sec)
+                and not re.sub(r"[^a-z0-9]", "", str(r.get("section", "")).lower())[len(sec):len(sec) + 1].isdigit()]
+    if not rows and hasattr(tds, "detect_nature"):
+        row, _kw = tds.detect_nature(text, rates)
+        rows = [row] if row else []
+    if not rows:
+        return None
+    parts = []
+    for row in rows[:4]:
+        lim = []
+        if row.get("single"):
+            lim.append(f"single {_inr(row['single'])}")
+        if row.get("aggregate"):
+            lim.append(f"saal mein {_inr(row['aggregate'])}")
+        rate = f"{row.get('rate_ind')}%"
+        if row.get("rate_other") not in (None, row.get("rate_ind")):
+            rate += f" (ind/HUF), {row.get('rate_other')}% (others)"
+        parts.append(f"📘 Sec {row['section']} — {row.get('nature', '')}: {rate}"
+                     + (f"; threshold {', '.join(lim)}" if lim else ""))
+    txt = "\n".join(parts) + "\nPAN nahi to 206AA (20%). ⚠️ Latest notification se verify karein."
+    return _res(txt, data={"tds": [{k: v for k, v in r.items() if k != "keywords"} for r in rows]})
+
+
 async def _free_text(ctx: Context, text: str) -> AgentResult:
     intent = await classify(text)
     kind = intent.get("intent", "chitchat")
@@ -581,6 +615,9 @@ async def _free_text(ctx: Context, text: str) -> AgentResult:
         tds = _mod("agents.tds_agent")
         if hasattr(tds, "answer"):
             return _tag(await tds.answer(ctx, text))
+        table = tds_table_answer(text)
+        if table:
+            return table
         return _tag(await _mod("agents.gst_agent").answer(ctx, text))
     if kind == "task":
         return _tag(await _mod("agents.staff_task").from_command(ctx, text))

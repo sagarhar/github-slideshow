@@ -213,6 +213,11 @@ async def reply_result(to: str, res: AgentResult) -> None:
                     previews.append((did, approval.preview_text(d)))
         except Exception as e:  # noqa: BLE001
             log.warning("preview failed: %s", e)
+    # pipeline already pushed each new draft (with buttons) to every owner via notify_owner -> no duplicates
+    if any(ch == CHANNEL and normalize_phone(p) == normalize_phone(to) for ch, p in notify.owner_peers()) and not (res.data or {}).get("resend_buttons"):
+        if text and any(text.strip() == p.strip() for _d, p in previews):
+            text = ""
+        previews = []
     if text:
         await notify.send(CHANNEL, to, text)
     for did, prev in previews:

@@ -85,9 +85,10 @@ async def reply_result(peer: str, res: AgentResult) -> None:
     text = res.text or ""
     if res.needs_input and res.needs_input not in text:
         text = (text + "\n" + res.needs_input).strip()
+    pushed = (CHANNEL, str(peer)) in notify.owner_peers() and not (res.data or {}).get("resend_buttons")
     if text:
         await notify.send(CHANNEL, peer, text)
-    if res.draft_ids:
+    if res.draft_ids and not pushed:  # else pipeline already pushed drafts with buttons via notify_owner
         try:
             from core import approval
             for did in res.draft_ids[:5]:
