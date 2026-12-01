@@ -1,0 +1,57 @@
+# AI CA Office — config. Copy to config.yaml and fill keys.
+# Free models badalte rehte hain — sirf yahan naam badlein, code nahi.
+
+app:
+  host: 0.0.0.0          # LAN par phone se khulne ke liye
+  port: 8000
+  app_pin: "1234"        # PWA login PIN (zaroor badlein)
+  secret_key: "change-me-long-random-string"
+  data_dir: data
+  big_amount_limit: 100000      # isse upar double confirm ("YES")
+  approval_expiry_hours: 24
+  ledger_cache_minutes: 15
+  ledger_match_threshold: 0.80  # isse kam match -> user se poochho, Suspense nahi
+
+tally:
+  url: http://localhost:9000
+  enabled: true          # false = demo mode (Tally ke bina, fake ledgers)
+
+whatsapp:
+  enabled: false
+  # Meta WhatsApp Cloud API (developers.facebook.com -> WhatsApp -> API Setup)
+  phone_number_id: ""
+  access_token: ""
+  verify_token: "my-verify-token"   # webhook verify ke liye apna koi bhi string
+  app_secret: ""                    # X-Hub-Signature-256 check (optional but recommended)
+  owner_numbers: ["91XXXXXXXXXX"]   # sirf ye numbers command/approve de sakte hain
+  # Parties ke numbers -> client mapping DB (parties table) mein rehti hai
+
+telegram:
+  enabled: false
+  bot_token: ""
+  allowed_user_ids: []   # numeric IDs (@userinfobot)
+
+ai:
+  # API keys — khali chhodein to woh provider skip hoga
+  keys:
+    groq: ""
+    gemini: ""
+    openrouter: ""
+    huggingface: ""
+  ollama_url: http://localhost:11434
+  mask_for_cloud: true   # PAN/Aadhaar/A-c number cloud par jaane se pehle mask
+
+  # provider:model chains per agent (blueprint ka model table)
+  chains:
+    office_manager:   ["groq:llama-3.3-70b-versatile", "gemini:gemini-2.0-flash", "ollama:qwen2.5:7b"]
+    tally_accountant: ["gemini:gemini-2.0-flash", "openrouter:meta-llama/llama-3.3-70b-instruct:free", "ollama:qwen2.5:7b"]
+    checker:          ["openrouter:qwen/qwen-2.5-72b-instruct:free", "groq:llama-3.3-70b-versatile", "ollama:qwen2.5:7b"]
+    invoice_reader:   ["gemini:gemini-2.0-flash", "ollama:llava"]
+    bank_statement:   ["ollama:qwen2.5:7b", "gemini:gemini-2.0-flash"]
+    gst_agent:        ["gemini:gemini-2.0-flash", "huggingface:Qwen/Qwen2.5-72B-Instruct", "ollama:qwen2.5:7b"]
+    tds_agent:        ["gemini:gemini-2.0-flash", "huggingface:Qwen/Qwen2.5-72B-Instruct", "ollama:qwen2.5:7b"]
+    party_followup:   ["groq:llama-3.1-8b-instant", "ollama:qwen2.5:7b"]
+    staff_task:       ["groq:llama-3.1-8b-instant", "ollama:qwen2.5:7b"]
+    compliance_calendar: ["groq:llama-3.1-8b-instant", "ollama:qwen2.5:7b"]
+    voice:            ["gemini:gemini-2.0-flash", "groq:whisper-large-v3"]
+    mis_reports:      ["groq:llama-3.1-8b-instant", "ollama:qwen2.5:7b"]
