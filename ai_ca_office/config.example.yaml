@@ -12,6 +12,7 @@ app:
   approval_expiry_hours: 24
   ledger_cache_minutes: 15
   ledger_match_threshold: 0.80  # isse kam match -> user se poochho, Suspense nahi
+  checker_ai_blocking: false    # true = AI checker ki aapatti bhi entry rok degi
 
 tally:
   url: http://localhost:9000
