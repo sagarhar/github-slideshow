@@ -27,7 +27,7 @@ export default async function chat({ el, go, refreshBadges }) {
         <button type="button" class="icon-btn" data-act="attach" aria-label="File attach karein" title="File attach">${icon('clip')}</button>
         <button type="button" class="icon-btn only-touch" data-act="camera" aria-label="Camera se photo" title="Camera">${icon('camera')}</button>
         <label class="sr-only" for="msg">Message</label>
-        <textarea id="msg" rows="1" placeholder="Command likhein… e.g. “HDFC se rent 12000”" enterkeyhint="send"></textarea>
+        <textarea id="msg" rows="1" placeholder="Command likhein…" enterkeyhint="send"></textarea>
         <button type="button" class="icon-btn" data-act="mic" aria-label="Voice record karein" title="Voice">${icon('mic')}</button>
         <button type="submit" class="icon-btn icon-btn-primary" aria-label="Bhejein" title="Bhejein">${icon('send')}</button>
       </form>

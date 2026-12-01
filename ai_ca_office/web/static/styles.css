@@ -199,8 +199,9 @@ input[type=file] { padding: 9px; }
 .secret-wrap { display: flex; gap: 6px; align-items: center; }
 
 /* ---------- cards / layout ---------- */
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); min-width: 0; }
-.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.card-head h2 { white-space: nowrap; }
 .card-head h2 { display: flex; align-items: center; gap: 8px; }
 .card-head h2 .ic { color: var(--primary); }
 .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -317,7 +318,7 @@ details > summary { cursor: pointer; font-weight: 600; min-height: 32px; display
 .action-bar.sticky { position: sticky; bottom: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; box-shadow: var(--shadow-lg); justify-content: space-between; }
 
 /* ---------- tables ---------- */
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius-s); max-width: 100%; }
+.table-wrap { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius-s); max-width: 100%; }
 .table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .table th, .table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .table thead th { background: var(--surface-2); font-size: .76rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); font-weight: 700; white-space: nowrap; }
@@ -435,3 +436,20 @@ details > summary { cursor: pointer; font-weight: 600; min-height: 32px; display
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media print { .sidebar, .tabbar, .topbar, .action-bar, .toasts { display: none !important; } .main { margin: 0 !important; padding: 0 !important; } }
+
+/* Dr/Cr editor: stacked rows on phone so inputs fit without sideways scroll */
+@media (max-width: 639px) {
+  .drcr thead { display: none; }
+  .drcr, .drcr tbody, .drcr tfoot { display: block; width: 100%; }
+  .drcr tr { display: grid; grid-template-columns: 1fr 1fr 40px; gap: 6px; padding: 8px; border-bottom: 1px solid var(--border); align-items: center; }
+  .drcr tr:has(> td:nth-child(4)) td:first-child { grid-column: 1 / -1; }
+  .drcr tbody tr:not(:has(input)) { grid-template-columns: 1fr auto auto; }
+  .drcr td, .drcr th { padding: 0; border: 0; min-width: 0 !important; }
+  .drcr .cell-in.num { width: 100%; }
+  .drcr tfoot tr { grid-template-columns: auto 1fr 1fr; background: var(--surface-2); }
+  .drcr tfoot tr td:empty { display: none; }
+  .drcr tfoot .diff-row { grid-template-columns: 1fr; }
+  .drcr tfoot th, .drcr tfoot td { background: none; border: 0; }
+}
+.client-head { flex-wrap: wrap; } .client-head > .grow { flex-basis: 220px; }
+.card > .inline-form:only-child, .card > .inline-form:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }

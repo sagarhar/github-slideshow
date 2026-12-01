@@ -138,8 +138,8 @@ async function detail({ el, go, refreshBadges }, id) {
       <thead><tr><th scope="col">Ledger</th><th scope="col" class="num">Dr (₹)</th><th scope="col" class="num">Cr (₹)</th>${ed ? '<th scope="col"><span class="sr-only">Hatayein</span></th>' : ''}</tr></thead>
       <tbody>${lines.map((l, i) => ed ? `<tr>
           <td><input class="cell-in ${unmatched.has(l.ledger) ? 'warn-in' : ''}" list="ledger-list" data-i="${i}" data-k="ledger" value="${esc(l.ledger)}" aria-label="Ledger line ${i + 1}"></td>
-          <td class="num"><input class="cell-in num" inputmode="decimal" data-i="${i}" data-k="dr" value="${l.dr ? l.dr : ''}" aria-label="Debit line ${i + 1}"></td>
-          <td class="num"><input class="cell-in num" inputmode="decimal" data-i="${i}" data-k="cr" value="${l.cr ? l.cr : ''}" aria-label="Credit line ${i + 1}"></td>
+          <td class="num"><input class="cell-in num" inputmode="decimal" data-i="${i}" data-k="dr" placeholder="Dr" value="${l.dr ? l.dr : ''}" aria-label="Debit line ${i + 1}"></td>
+          <td class="num"><input class="cell-in num" inputmode="decimal" data-i="${i}" data-k="cr" placeholder="Cr" value="${l.cr ? l.cr : ''}" aria-label="Credit line ${i + 1}"></td>
           <td><button class="icon-btn icon-btn-s" data-act="del-line" data-i="${i}" aria-label="Line ${i + 1} hatayein">${icon('trash')}</button></td></tr>`
         : `<tr><td>${esc(l.ledger)}${unmatched.has(l.ledger) ? ' <span class="badge badge-warn">Tally mein nahi</span>' : ''}</td><td class="num">${esc(num(l.dr))}</td><td class="num">${esc(num(l.cr))}</td></tr>`).join('')}
       </tbody>

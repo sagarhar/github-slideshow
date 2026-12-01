@@ -125,7 +125,7 @@ async function detail({ el, go }, id, tab) {
   el.innerHTML = `
     <a class="back" href="#/clients">${icon('back')} Clients</a>
     <section class="card detail-head">
-      <div class="entry-main"><div class="grow"><h2 class="client-name">${esc(client.name)}</h2>
+      <div class="entry-main client-head"><div class="grow"><h2 class="client-name">${esc(client.name)}</h2>
         <div class="muted small mono">${esc(client.gstin || '')}${client.pan ? ' · PAN ' + esc(client.pan) : ''}</div>
         <div class="muted small">${esc([client.state, client.tally_company && 'Tally: ' + client.tally_company, client.fy && 'FY ' + client.fy, client.whatsapp && '📱 ' + client.whatsapp].filter(Boolean).join(' · '))}</div></div>
         <div class="row gap-s"><button class="btn btn-ghost btn-sm" data-act="activate">Active karein</button><button class="btn btn-ghost btn-sm" data-act="edit">${icon('edit')} Edit</button></div></div>
