@@ -441,3 +441,31 @@ def test_misc_endpoints_smoke(authed):
     assert authed.post("/api/templates", json={"name": "t1", "body": "Hi {party}", "approved": True}).json()["approved"] == 1
     led = authed.get(f"/api/ledgers?client_id={c['id']}").json()
     assert led["company"] == "Smoke Co" and isinstance(led["ledgers"], list)
+
+
+def test_telegram_callback_and_unauthorized(office, monkeypatch):
+    import asyncio
+    from channels import telegram
+    office["telegram"].update({"enabled": True, "bot_token": "x", "allowed_user_ids": [555]})
+    sent = []
+
+    async def fake_api(method, *, data=None, files=None, timeout=40):
+        sent.append((method, data))
+        return {}
+
+    monkeypatch.setattr(telegram, "_api", fake_api)
+    telegram.register()
+    asyncio.run(telegram.handle_update({"message": {"from": {"id": 555}, "chat": {"id": 555}, "text": "/help"}}))
+    assert any(m == "sendMessage" and "/client" in d["text"] for m, d in sent)
+    seen = {}
+
+    async def fake_incoming(phone, text, file_path, mime):
+        seen["phone"] = phone
+        return AgentResult(text="")
+
+    ensure_module(monkeypatch, "agents.party_followup", on_incoming=fake_incoming)
+    asyncio.run(telegram.handle_update({"callback_query": {"id": "c1", "from": {"id": 999}, "data": "approve:1",
+                                                           "message": {"chat": {"id": 999}}}}))
+    asyncio.run(telegram.handle_update({"message": {"from": {"id": 999}, "chat": {"id": 999}, "text": "hi"}}))
+    assert seen["phone"] == "tg:999"
+    notify.unregister_sender("telegram")

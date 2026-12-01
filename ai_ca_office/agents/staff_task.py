@@ -143,6 +143,7 @@ def parse_command(text: str, today: date | None = None) -> dict | None:
         return None
     who = m.group("who").strip().title()
     rest = m.group("rest").strip(" ,.")
+    rest = re.sub(r"\s+(ka|ki|ke)\s+(task|kaam)\s*(do|de\s*do|dena|assign\s*karo)?$", "", rest, flags=re.I).strip(" ,.")
     dl = _deadline(m.group("dl") or "", today) if m.group("dl") else None
     if not rest:
         return None
