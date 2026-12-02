@@ -501,7 +501,7 @@ _KW = [
     ("reco", r"\b(reco|reconcil|2b)\b"),
     ("tds_question", r"\b(tds|194[a-z]?|206|26as)\b"),
     ("gst_question", r"\b(gst|itc|rcm|hsn|igst|cgst|sgst|gstr|17\(5\)|input tax)\b.*(\?|kya|kaise|kitna|rate|section|eligible|allowed|lagega)"),
-    ("task", r"\b(task|kaam do|assign|staff|ko bolo|ko kaho)\b"),
+    ("task", r"\b(task|kaam do|assign|staff|ko bolo|ko kaho)\b|\bko\b.+\b(tak|kal|parso)$"),
     ("report", r"\b(balance|outstanding|debtors|creditors|report|mis|kitna bacha|bank mein kitna|cash kitna)\b"),
     ("ledgers", r"\b(ledgers|ledger list|khate)\b"),
     ("docs", r"\b(docs|documents|bills aaye|kitne bill)\b"),
